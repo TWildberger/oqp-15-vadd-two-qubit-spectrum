@@ -1,0 +1,145 @@
+version: v0.4
+project:
+  name: 'Open Quantum Problem #15 (Two-Qubit Resolution): Separability from Spectrum and the Verstraete–Audenaert–De Moor Characterization'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of the two-qubit resolution of Open Quantum
+    Problem 15 (Separability from spectrum) and the complete spectral characterization of
+    Verstraete, Audenaert, De Bie, and De Moor (2001, Theorem 1). Copies all six foundational
+    bipartite definitions (IsDensityMatrix, partialTranspose, IsPPT, IsSeparable,
+    IsAbsolutelySeparable, IsAbsolutelyPPT) verbatim from
+    FormalConjectures/OpenQuantumProblems/15.lean at google-deepmind/formal-conjectures commit
+    e67fd72ee1f47cc0f1056536be90f642ba124d55 and proves all five public theorems selected in
+    comparator.json: two-qubit Peres–Horodecki equivalence (isSeparable_iff_isPPT_two_qubit),
+    positive two-qubit resolution of Open Quantum Problem 15
+    (separability_from_spectrum.variants.two_qubit), equivalence of absolute separability and
+    absolute PPT on two qubits (isAbsolutelySeparable_iff_isAbsolutelyPPT_two_qubit), magic-Bell
+    spectral necessity (separability_from_spectrum.variants.vadd_spectral_necessity), and the full
+    necessary-and-sufficient spectral criterion lambda_1 <= lambda_3 + 2 * sqrt(lambda_2 * lambda_4)
+    (separability_from_spectrum.variants.verstraete_audenaert_de_moor).
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  msc2020:
+  - '81P40'
+  - '15A45'
+  - '15B57'
+  - '68V20'
+sources:
+- title: 'Maximally entangled mixed states of two qubits'
+  authors:
+  - Frank Verstraete
+  - Koenraad Audenaert
+  - Tijl De Bie
+  - Bart De Moor
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/quant-ph/0011110
+  location: 'Physical Review A, Vol. 64 (2001), 012316, Theorem 1'
+  note: >-
+    Establishes that a two-qubit density matrix with ordered spectrum
+    lambda_1 >= lambda_2 >= lambda_3 >= lambda_4 >= 0 is absolutely separable (and equivalently
+    absolutely PPT) if and only if lambda_1 <= lambda_3 + 2 * sqrt(lambda_2 * lambda_4).
+- title: 'Separability from spectrum (Open Quantum Problem 15)'
+  authors:
+  - Otfried Gühne
+  - Karol Życzkowski
+  type: web
+  relationship: formalizes
+  id: https://oqp.iqoqi.oeaw.ac.at/separability-from-spectrum
+  location: 'IQOQI Vienna Open Quantum Problems, Problem 15'
+  note: >-
+    Tracks the open characterization of absolutely separable spectra and whether absolute PPT implies
+    absolute separability, highlighting the solved two-qubit Verstraete–Audenaert–De Bie–De Moor case.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/OpenQuantumProblems/15.lean
+  relationship: formalizes_conjecture_from
+  note: >-
+    Reuses OpenQuantumProblem15.IsDensityMatrix, OpenQuantumProblem15.partialTranspose,
+    OpenQuantumProblem15.IsPPT, OpenQuantumProblem15.IsSeparable,
+    OpenQuantumProblem15.IsAbsolutelySeparable, and OpenQuantumProblem15.IsAbsolutelyPPT verbatim
+    from google-deepmind/formal-conjectures at commit e67fd72ee1f47cc0f1056536be90f642ba124d55, and
+    formalizes the two-qubit solved variant cited in lines 38–42 of OpenQuantumProblems/15.lean
+    (whilst the general higher-dimensional question OpenQuantumProblem15.separability_from_spectrum
+    remains open).
+status:
+  scope: >-
+    Complete unconditional proofs of all five comparator-selected two-qubit theorems in
+    OpenQuantumProblem15 (isSeparable_iff_isPPT_two_qubit,
+    separability_from_spectrum.variants.two_qubit,
+    isAbsolutelySeparable_iff_isAbsolutelyPPT_two_qubit,
+    separability_from_spectrum.variants.vadd_spectral_necessity, and
+    separability_from_spectrum.variants.verstraete_audenaert_de_moor) over stock Mathlib v4.36.0
+    (0 placeholders, 0 custom axioms, 0 compiler trust escapes). The unrestricted arbitrary-(N, M)
+    conjecture OpenQuantumProblem15.separability_from_spectrum remains open and is not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via local compile-time Audit.lean axiom and
+      Challenge-vs-Solution declaration-skeleton parity check, check_comparator_parity.lean constant
+      AST check, and external leanchecker --fresh Solution kernel replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for verbatim definition alignment with FormalConjectures/OpenQuantumProblems/15.lean at
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55, zero
+    Challenge-vs-Solution constant AST mismatches, strict separation of comparator-selected public
+    theorems from internal supporting modules OQP15Proofs.lean and OQP38PeresHorodecki.lean, and
+    standard axiom footprint [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: OpenQuantumProblem15
+  statements:
+  - source: 'Woronowicz (1976) & Peres–Horodecki (1996), two-qubit PPT separability equivalence'
+    lean: OpenQuantumProblem15.isSeparable_iff_isPPT_two_qubit
+    module: Solution
+    status: proved
+    note: >-
+      Unconditional equivalence IsSeparable rho <-> IsPPT rho for every two-qubit density matrix rho.
+  - source: 'Open Quantum Problem 15 (two-qubit variant; Verstraete–Audenaert–De Bie–De Moor 2001 & Johnston 2013)'
+    lean: OpenQuantumProblem15.separability_from_spectrum.variants.two_qubit
+    module: Solution
+    status: proved
+    note: >-
+      Specializes OpenQuantumProblem15.separability_from_spectrum (FormalConjectures/OpenQuantumProblems/15.lean
+      line 196) to N = M = 2, proving IsAbsolutelyPPT rho -> IsAbsolutelySeparable rho for every
+      two-qubit density matrix.
+  - source: 'Two-qubit equivalence of absolute separability and absolute PPT (Hildebrand 2007 / Johnston 2013 for M = 2)'
+    lean: OpenQuantumProblem15.isAbsolutelySeparable_iff_isAbsolutelyPPT_two_qubit
+    module: Solution
+    status: proved
+    note: >-
+      Combines separability_from_spectrum.variants.two_qubit with the converse implication
+      IsAbsolutelySeparable -> IsAbsolutelyPPT.
+  - source: 'Verstraete, Audenaert, De Bie & De Moor (2001), Theorem 1 (spectral necessity)'
+    lean: OpenQuantumProblem15.separability_from_spectrum.variants.vadd_spectral_necessity
+    module: Solution
+    status: proved
+    note: >-
+      Proves via explicit magic-Bell unitary conjugation that any absolutely PPT two-qubit state with
+      ordered spectrum mu_1 >= mu_2 >= mu_3 >= mu_4 >= 0 satisfies mu_1 <= mu_3 + 2 * sqrt(mu_2 * mu_4).
+  - source: 'Verstraete, Audenaert, De Bie & De Moor (2001), Theorem 1 (complete two-qubit spectral characterization)'
+    lean: OpenQuantumProblem15.separability_from_spectrum.variants.verstraete_audenaert_de_moor
+    module: Solution
+    status: proved
+    note: >-
+      Proves IsAbsolutelySeparable rho <-> mu_1 <= mu_3 + 2 * sqrt(mu_2 * mu_4) for every two-qubit
+      density matrix with ordered nonnegative spectrum summing to 1.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Marek Kuś, Karol Życzkowski, Frank Verstraete, Koenraad Audenaert, Tijl De Bie, Bart De Moor, Roland Hildebrand, and Nathaniel Johnston.

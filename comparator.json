@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem15.isSeparable_iff_isPPT_two_qubit",
+    "OpenQuantumProblem15.separability_from_spectrum.variants.two_qubit",
+    "OpenQuantumProblem15.isAbsolutelySeparable_iff_isAbsolutelyPPT_two_qubit",
+    "OpenQuantumProblem15.separability_from_spectrum.variants.vadd_spectral_necessity",
+    "OpenQuantumProblem15.separability_from_spectrum.variants.verstraete_audenaert_de_moor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
